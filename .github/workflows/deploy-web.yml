@@ -1,0 +1,86 @@
+name: Build and Deploy Web to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+env:
+  GODOT_TAG: "4.8-stable"
+  GODOT_TEMPLATE_DIR: "4.8.stable"
+  GODOT_BIN_ZIP: "Godot_v4.8-stable_linux.x86_64.zip"
+  GODOT_BIN_NAME: "Godot_v4.8-stable_linux.x86_64"
+  GODOT_TEMPLATES_TPZ: "Godot_v4.8-stable_export_templates.tpz"
+
+jobs:
+  build:
+    name: Build & Test Web Export
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Godot binary and Web export templates
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/godot-ci
+            ~/.local/share/godot/export_templates/${{ env.GODOT_TEMPLATE_DIR }}
+          key: godot-${{ env.GODOT_TAG }}-web-v1
+
+      - name: Download Godot and Web export templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/godot-ci ~/.local/share/godot/export_templates/${{ env.GODOT_TEMPLATE_DIR }}
+          curl -sSL --fail "https://github.com/godotengine/godot/releases/download/${{ env.GODOT_TAG }}/${{ env.GODOT_BIN_ZIP }}" -o /tmp/godot.zip
+          unzip -o /tmp/godot.zip "${{ env.GODOT_BIN_NAME }}" -d ~/.cache/godot-ci/
+          chmod +x ~/.cache/godot-ci/${{ env.GODOT_BIN_NAME }}
+          rm -f /tmp/godot.zip
+
+          curl -sSL --fail "https://github.com/godotengine/godot/releases/download/${{ env.GODOT_TAG }}/${{ env.GODOT_TEMPLATES_TPZ }}" -o /tmp/templates.tpz
+          unzip -j -o /tmp/templates.tpz "templates/web_*" "templates/version.txt" -d ~/.local/share/godot/export_templates/${{ env.GODOT_TEMPLATE_DIR }}/
+          rm -f /tmp/templates.tpz
+
+      - name: Import project assets
+        run: ~/.cache/godot-ci/${{ env.GODOT_BIN_NAME }} --headless --path . --import
+
+      - name: Run automated Godot tests
+        run: ~/.cache/godot-ci/${{ env.GODOT_BIN_NAME }} --headless --path . res://tests/test_runner.tscn
+
+      - name: Export Web build
+        run: |
+          mkdir -p build/web
+          ~/.cache/godot-ci/${{ env.GODOT_BIN_NAME }} --headless --path . --export-release "Web" build/web/index.html
+          touch build/web/.nojekyll
+          ls -lh build/web/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
