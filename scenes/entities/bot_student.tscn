@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/bot_controller.gd" id="1_bot"]
+[ext_resource type="PackedScene" path="res://scenes/entities/student_rig.tscn" id="2_rig"]
+[ext_resource type="Script" path="res://scripts/systems/inventory_system.gd" id="3_inv"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.36
+height = 1.55
+
+[node name="BotStudent" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_bot")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="StudentRig" parent="." instance=ExtResource("2_rig")]
+
+[node name="InventorySystem" type="Node" parent="."]
+script = ExtResource("3_inv")

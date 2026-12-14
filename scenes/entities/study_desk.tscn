@@ -1,0 +1,182 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/desk_system.gd" id="1_desk"]
+[ext_resource type="Script" path="res://scripts/systems/study_system.gd" id="2_study"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_desk"]
+size = Vector3(1.8, 0.9, 1.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_top"]
+size = Vector3(1.8, 0.1, 1.05)
+
+[sub_resource type="StandardMaterial3D" id="Mat_desk_wood"]
+albedo_color = Color(0.76, 0.56, 0.36, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="BoxMesh_leg"]
+size = Vector3(0.1, 0.78, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_metal"]
+albedo_color = Color(0.24, 0.27, 0.33, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_chair_seat"]
+size = Vector3(0.62, 0.08, 0.58)
+
+[sub_resource type="BoxMesh" id="BoxMesh_chair_back"]
+size = Vector3(0.62, 0.58, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_notebook"]
+size = Vector3(0.46, 0.03, 0.34)
+
+[sub_resource type="StandardMaterial3D" id="Mat_notebook"]
+albedo_color = Color(0.98, 0.98, 0.96, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cup"]
+top_radius = 0.06
+bottom_radius = 0.05
+height = 0.14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lamp_pole"]
+top_radius = 0.03
+bottom_radius = 0.04
+height = 0.46
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lamp_shade"]
+top_radius = 0.09
+bottom_radius = 0.16
+height = 0.18
+
+[sub_resource type="SphereMesh" id="SphereMesh_bulb"]
+radius = 0.065
+height = 0.13
+
+[sub_resource type="TorusMesh" id="TorusMesh_zone"]
+inner_radius = 1.95
+outer_radius = 2.1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
+radius = 2.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_sparkle"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="StudyDesk" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_desk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_desk")
+
+[node name="DeskTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+mesh = SubResource("BoxMesh_top")
+surface_material_override/0 = SubResource("Mat_desk_wood")
+
+[node name="LegFL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.39, -0.42)
+mesh = SubResource("BoxMesh_leg")
+surface_material_override/0 = SubResource("Mat_metal")
+
+[node name="LegFR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.39, -0.42)
+mesh = SubResource("BoxMesh_leg")
+surface_material_override/0 = SubResource("Mat_metal")
+
+[node name="LegBL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.39, 0.42)
+mesh = SubResource("BoxMesh_leg")
+surface_material_override/0 = SubResource("Mat_metal")
+
+[node name="LegBR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.39, 0.42)
+mesh = SubResource("BoxMesh_leg")
+surface_material_override/0 = SubResource("Mat_metal")
+
+[node name="ChairSeat" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0.85)
+mesh = SubResource("BoxMesh_chair_seat")
+surface_material_override/0 = SubResource("Mat_metal")
+
+[node name="ChairBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 1.12)
+mesh = SubResource("BoxMesh_chair_back")
+surface_material_override/0 = SubResource("Mat_metal")
+
+[node name="OpenNotebook" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.885, 0.16)
+mesh = SubResource("BoxMesh_notebook")
+surface_material_override/0 = SubResource("Mat_notebook")
+
+[node name="PenCup" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56, 0.94, -0.25)
+mesh = SubResource("CylinderMesh_cup")
+surface_material_override/0 = SubResource("Mat_metal")
+
+[node name="LampPole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 1.08, -0.28)
+mesh = SubResource("CylinderMesh_lamp_pole")
+surface_material_override/0 = SubResource("Mat_metal")
+
+[node name="LampShade" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.34, 0, -0.34, 0.94, -0.64, 1.33, -0.2)
+mesh = SubResource("CylinderMesh_lamp_shade")
+
+[node name="LampBulb" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63, 1.25, -0.17)
+mesh = SubResource("SphereMesh_bulb")
+
+[node name="ZoneRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.25)
+mesh = SubResource("TorusMesh_zone")
+
+[node name="SeatAnchor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.86)
+
+[node name="DeskStackAnchor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.87, 0.14)
+
+[node name="DepositZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.25)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DepositZone"]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="OverheadLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+billboard = 1
+text = "Your Desk"
+font_size = 38
+outline_size = 8
+
+[node name="FloatingPopup" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+billboard = 1
+no_depth_test = true
+visible = false
+text = "+10 KP!"
+font_size = 44
+outline_size = 8
+
+[node name="StudyBurst" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+emitting = false
+amount = 14
+lifetime = 0.55
+one_shot = true
+explosiveness = 0.9
+mesh = SubResource("BoxMesh_sparkle")
+direction = Vector3(0, 1, 0)
+spread = 65.0
+initial_velocity_min = 2.5
+initial_velocity_max = 4.8
+gravity = Vector3(0, -8, 0)
+color = Color(1, 0.88, 0.25, 1)
+
+[node name="StudySystem" type="Node" parent="."]
+script = ExtResource("2_study")

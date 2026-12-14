@@ -1,0 +1,237 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud_controller.gd" id="1_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/mobile_controls.tscn" id="2_mobile"]
+
+[sub_resource type="StyleBoxFlat" id="Style_hud_card"]
+bg_color = Color(0.1, 0.13, 0.2, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.32, 0.44, 0.64, 0.9)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="Style_prompt"]
+bg_color = Color(0.12, 0.16, 0.24, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.84, 0.28, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="Style_bar_bg"]
+bg_color = Color(0.16, 0.2, 0.28, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Style_bar_fill"]
+bg_color = Color(0.2, 0.82, 0.48, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="TopCenter" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 14.0
+offset_bottom = 68.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="TimerPanel" type="PanelContainer" parent="TopCenter"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_hud_card")
+
+[node name="HBox" type="HBoxContainer" parent="TopCenter/TimerPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TrackLabel" type="Label" parent="TopCenter/TimerPanel/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.28, 1)
+theme_override_font_sizes/font_size = 18
+text = "JEE"
+
+[node name="TimerLabel" type="Label" parent="TopCenter/TimerPanel/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "02:00"
+
+[node name="TopLeft" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 230.0
+offset_bottom = 90.0
+mouse_filter = 2
+
+[node name="ScorePanel" type="PanelContainer" parent="TopLeft"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_hud_card")
+
+[node name="VBox" type="VBoxContainer" parent="TopLeft/ScorePanel"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="KPLabel" type="Label" parent="TopLeft/ScorePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.94, 0.65, 1)
+theme_override_font_sizes/font_size = 24
+text = "0 KP"
+
+[node name="StudiedLabel" type="Label" parent="TopLeft/ScorePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.9, 0.98, 1)
+theme_override_font_sizes/font_size = 13
+text = "Books Studied: 0"
+
+[node name="TopRight" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = 170.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="LeaderboardPanel" type="PanelContainer" parent="TopRight"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_hud_card")
+
+[node name="VBox" type="VBoxContainer" parent="TopRight/LeaderboardPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="Label" parent="TopRight/LeaderboardPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.28, 1)
+theme_override_font_sizes/font_size = 14
+text = "LIVE RANKINGS"
+
+[node name="Entries" type="VBoxContainer" parent="TopRight/LeaderboardPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="BottomLeft" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -94.0
+offset_right = 240.0
+offset_bottom = -16.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="CarryPanel" type="PanelContainer" parent="BottomLeft"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_hud_card")
+
+[node name="VBox" type="VBoxContainer" parent="BottomLeft/CarryPanel"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="CarryLabel" type="Label" parent="BottomLeft/CarryPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Carrying: 0 / 5"
+
+[node name="DeskQueueLabel" type="Label" parent="BottomLeft/CarryPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.88, 0.98, 1)
+theme_override_font_sizes/font_size = 13
+text = "Desk Stack: 0"
+
+[node name="BottomCenter" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -148.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="BottomCenter"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="StudyPanel" type="PanelContainer" parent="BottomCenter/VBox"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_hud_card")
+
+[node name="VBox" type="VBoxContainer" parent="BottomCenter/VBox/StudyPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StudyBookLabel" type="Label" parent="BottomCenter/VBox/StudyPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.96, 0.84, 1)
+theme_override_font_sizes/font_size = 15
+text = "Studying: NCERT Basics (+10 KP)"
+horizontal_alignment = 1
+
+[node name="StudyProgressBar" type="ProgressBar" parent="BottomCenter/VBox/StudyPanel/VBox"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+theme_override_styles/background = SubResource("Style_bar_bg")
+theme_override_styles/fill = SubResource("Style_bar_fill")
+show_percentage = false
+
+[node name="PromptPanel" type="PanelContainer" parent="BottomCenter/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_prompt")
+
+[node name="PromptLabel" type="Label" parent="BottomCenter/VBox/PromptPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.72, 1)
+theme_override_font_sizes/font_size = 16
+text = "Press [E] to Study at Desk"
+horizontal_alignment = 1
+
+[node name="MobileControls" parent="." instance=ExtResource("2_mobile")]

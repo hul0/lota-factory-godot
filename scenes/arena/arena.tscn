@@ -1,0 +1,412 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/arena/props/bookshelf.tscn" id="1_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/notice_board.tscn" id="2_board"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/potted_plant.tscn" id="3_plant"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_arena"]
+sky_top_color = Color(0.45, 0.74, 0.98, 1)
+sky_horizon_color = Color(0.98, 0.94, 0.84, 1)
+ground_bottom_color = Color(0.84, 0.78, 0.68, 1)
+ground_horizon_color = Color(0.95, 0.91, 0.82, 1)
+
+[sub_resource type="Sky" id="Sky_arena"]
+sky_material = SubResource("SkyMat_arena")
+
+[sub_resource type="Environment" id="Env_arena"]
+background_mode = 2
+sky = SubResource("Sky_arena")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.5
+tonemap_mode = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(36, 1, 36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(36, 1, 36)
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.95, 0.93, 0.87, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_carpet_center"]
+size = Vector3(11.2, 0.03, 11.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_carpet_center"]
+albedo_color = Color(0.24, 0.36, 0.56, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="BoxMesh_bay_mat"]
+size = Vector3(5.6, 0.03, 5.6)
+
+[sub_resource type="StandardMaterial3D" id="Mat_bay_blue"]
+albedo_color = Color(0.32, 0.64, 0.96, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_bay_coral"]
+albedo_color = Color(0.96, 0.44, 0.42, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_bay_mint"]
+albedo_color = Color(0.28, 0.78, 0.58, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_bay_amber"]
+albedo_color = Color(0.96, 0.72, 0.24, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ns"]
+size = Vector3(36, 3.4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_ns"]
+size = Vector3(36, 3.4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ew"]
+size = Vector3(1, 3.4, 36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_ew"]
+size = Vector3(1, 3.4, 36)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+albedo_color = Color(0.84, 0.89, 0.85, 1)
+roughness = 0.86
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step1"]
+size = Vector3(8.4, 0.45, 8.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step1"]
+size = Vector3(8.4, 0.45, 8.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_podium1"]
+albedo_color = Color(0.92, 0.85, 0.72, 1)
+roughness = 0.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step2"]
+size = Vector3(4.6, 0.45, 4.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step2"]
+size = Vector3(4.6, 0.45, 4.6)
+
+[sub_resource type="StandardMaterial3D" id="Mat_podium2"]
+albedo_color = Color(0.98, 0.84, 0.44, 1)
+roughness = 0.75
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pillar"]
+radius = 0.45
+height = 1.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pillar"]
+top_radius = 0.42
+bottom_radius = 0.48
+height = 1.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_chalkboard"]
+albedo_color = Color(0.16, 0.34, 0.25, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_chalkboard"]
+size = Vector3(7.6, 2.1, 0.14)
+
+[node name="Arena" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_arena")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.848, -0.391, 0.358, 0, 0.675, 0.738, -0.53, -0.626, 0.573, 12, 18, 12)
+light_color = Color(1, 0.97, 0.9, 1)
+light_energy = 1.15
+shadow_enabled = true
+shadow_bias = 0.04
+directional_shadow_max_distance = 65.0
+
+[node name="Geometry" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Floor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Geometry/Floor"]
+mesh = SubResource("BoxMesh_floor")
+surface_material_override/0 = SubResource("Mat_floor")
+
+[node name="CenterCarpet" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("BoxMesh_carpet_center")
+surface_material_override/0 = SubResource("Mat_carpet_center")
+
+[node name="BayMatPlayer" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0.015, 11.5)
+mesh = SubResource("BoxMesh_bay_mat")
+surface_material_override/0 = SubResource("Mat_bay_blue")
+
+[node name="BayMatBot1" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0.015, 11.5)
+mesh = SubResource("BoxMesh_bay_mat")
+surface_material_override/0 = SubResource("Mat_bay_coral")
+
+[node name="BayMatBot2" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0.015, -11.5)
+mesh = SubResource("BoxMesh_bay_mat")
+surface_material_override/0 = SubResource("Mat_bay_mint")
+
+[node name="BayMatBot3" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0.015, -11.5)
+mesh = SubResource("BoxMesh_bay_mat")
+surface_material_override/0 = SubResource("Mat_bay_amber")
+
+[node name="WallNorth" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -17.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/WallNorth"]
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Geometry/WallNorth"]
+mesh = SubResource("BoxMesh_wall_ns")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="WallSouth" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 17.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/WallSouth"]
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Geometry/WallSouth"]
+mesh = SubResource("BoxMesh_wall_ns")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="WallWest" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 1.7, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/WallWest"]
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Geometry/WallWest"]
+mesh = SubResource("BoxMesh_wall_ew")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="WallEast" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 1.7, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/WallEast"]
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Geometry/WallEast"]
+mesh = SubResource("BoxMesh_wall_ew")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="PodiumStep1" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/PodiumStep1"]
+shape = SubResource("BoxShape3D_step1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Geometry/PodiumStep1"]
+mesh = SubResource("BoxMesh_step1")
+surface_material_override/0 = SubResource("Mat_podium1")
+
+[node name="PodiumStep2" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/PodiumStep2"]
+shape = SubResource("BoxShape3D_step2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Geometry/PodiumStep2"]
+mesh = SubResource("BoxMesh_step2")
+surface_material_override/0 = SubResource("Mat_podium2")
+
+[node name="CenterPillar" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/CenterPillar"]
+shape = SubResource("CylinderShape3D_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Geometry/CenterPillar"]
+mesh = SubResource("CylinderMesh_pillar")
+surface_material_override/0 = SubResource("Mat_podium1")
+
+[node name="CenterSign" type="Label3D" parent="Geometry/CenterPillar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+billboard = 1
+text = "REFERENCE TOME ZONE"
+font_size = 40
+outline_size = 8
+modulate = Color(1, 0.88, 0.32, 1)
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Chalkboard" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, -16.92)
+mesh = SubResource("BoxMesh_chalkboard")
+surface_material_override/0 = SubResource("Mat_chalkboard")
+
+[node name="ChalkboardText" type="Label3D" parent="Props/Chalkboard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.1)
+text = "LOTA COACHING INSTITUTE
+1. COLLECT BOOKS   2. STACK AT DESK   3. STUDY TO CRACK EXAM!"
+font_size = 34
+outline_size = 4
+modulate = Color(0.95, 0.98, 0.92, 1)
+
+[node name="BookshelfNorthL" parent="Props" instance=ExtResource("1_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, -16.5)
+
+[node name="BookshelfNorthR" parent="Props" instance=ExtResource("1_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0, -16.5)
+
+[node name="BookshelfSouthL" parent="Props" instance=ExtResource("1_shelf")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6.4, 0, 16.5)
+
+[node name="BookshelfSouthR" parent="Props" instance=ExtResource("1_shelf")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.4, 0, 16.5)
+
+[node name="BookshelfWest" parent="Props" instance=ExtResource("1_shelf")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -16.5, 0, 0)
+
+[node name="BookshelfEast" parent="Props" instance=ExtResource("1_shelf")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.5, 0, 0)
+
+[node name="AisleShelfNW" parent="Props" instance=ExtResource("1_shelf")]
+transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, -6.8, 0, -6.8)
+
+[node name="AisleShelfNE" parent="Props" instance=ExtResource("1_shelf")]
+transform = Transform3D(-0.707, 0, 0.707, 0, 1, 0, -0.707, 0, -0.707, 6.8, 0, -6.8)
+
+[node name="AisleShelfSW" parent="Props" instance=ExtResource("1_shelf")]
+transform = Transform3D(0.707, 0, -0.707, 0, 1, 0, 0.707, 0, 0.707, -6.8, 0, 6.8)
+
+[node name="AisleShelfSE" parent="Props" instance=ExtResource("1_shelf")]
+transform = Transform3D(-0.707, 0, -0.707, 0, 1, 0, 0.707, 0, -0.707, 6.8, 0, 6.8)
+
+[node name="NoticeBoardWest" parent="Props" instance=ExtResource("2_board")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -16.92, 2.0, -5.0)
+
+[node name="NoticeBoardEast" parent="Props" instance=ExtResource("2_board")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.92, 2.0, 5.0)
+
+[node name="Plant1" parent="Props" instance=ExtResource("3_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4, 0, 15.4)
+
+[node name="Plant2" parent="Props" instance=ExtResource("3_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 0, 15.4)
+
+[node name="Plant3" parent="Props" instance=ExtResource("3_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 0, -15.4)
+
+[node name="Plant4" parent="Props" instance=ExtResource("3_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4, 0, -15.4)
+
+[node name="DeskSlots" type="Node3D" parent="."]
+
+[node name="PlayerDeskSlot" type="Marker3D" parent="DeskSlots"]
+transform = Transform3D(0.707, 0, -0.707, 0, 1, 0, 0.707, 0, 0.707, -11.5, 0, 11.5)
+
+[node name="BotDeskSlot1" type="Marker3D" parent="DeskSlots"]
+transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, 11.5, 0, 11.5)
+
+[node name="BotDeskSlot2" type="Marker3D" parent="DeskSlots"]
+transform = Transform3D(-0.707, 0, 0.707, 0, 1, 0, -0.707, 0, -0.707, 11.5, 0, -11.5)
+
+[node name="BotDeskSlot3" type="Marker3D" parent="DeskSlots"]
+transform = Transform3D(-0.707, 0, -0.707, 0, 1, 0, 0.707, 0, -0.707, -11.5, 0, -11.5)
+
+[node name="BookSpawns" type="Node3D" parent="."]
+
+[node name="Tome_01" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.9, 0)
+metadata/tier = 3
+
+[node name="Tome_02" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.9, 0)
+metadata/tier = 3
+
+[node name="PYQ_01" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -3.1)
+metadata/tier = 2
+
+[node name="PYQ_02" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 3.1)
+metadata/tier = 2
+
+[node name="PYQ_03" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 0.45, 0)
+metadata/tier = 2
+
+[node name="PYQ_04" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0.45, 0)
+metadata/tier = 2
+
+[node name="Module_01" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.5)
+metadata/tier = 1
+
+[node name="Module_02" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.5)
+metadata/tier = 1
+
+[node name="Module_03" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 0)
+metadata/tier = 1
+
+[node name="Module_04" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 0)
+metadata/tier = 1
+
+[node name="Module_05" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -11.5)
+metadata/tier = 1
+
+[node name="Module_06" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 11.5)
+metadata/tier = 1
+
+[node name="NCERT_01" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0, 4.5)
+metadata/tier = 0
+
+[node name="NCERT_02" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 13.5)
+metadata/tier = 0
+
+[node name="NCERT_03" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, 4.5)
+metadata/tier = 0
+
+[node name="NCERT_04" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -13.5)
+metadata/tier = 0
+
+[node name="NCERT_05" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0, -4.5)
+metadata/tier = 0
+
+[node name="NCERT_06" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, -4.5)
+metadata/tier = 0
+
+[node name="NCERT_07" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8, 0, 4.2)
+metadata/tier = 0
+
+[node name="NCERT_08" type="Marker3D" parent="BookSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, -4.2)
+metadata/tier = 0

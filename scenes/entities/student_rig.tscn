@@ -1,0 +1,161 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/student_rig.gd" id="1_rig"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_torso"]
+radius = 0.28
+height = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Mat_hoodie"]
+albedo_color = Color(0.22, 0.56, 0.96, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_pack"]
+size = Vector3(0.42, 0.46, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="Mat_pack"]
+albedo_color = Color(0.16, 0.4, 0.72, 1)
+roughness = 0.82
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+radius = 0.25
+height = 0.48
+
+[sub_resource type="StandardMaterial3D" id="Mat_skin"]
+albedo_color = Color(0.95, 0.78, 0.64, 1)
+roughness = 0.78
+
+[sub_resource type="SphereMesh" id="SphereMesh_hair"]
+radius = 0.26
+height = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_hair"]
+albedo_color = Color(0.14, 0.12, 0.16, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_band"]
+top_radius = 0.265
+bottom_radius = 0.265
+height = 0.08
+
+[sub_resource type="StandardMaterial3D" id="Mat_band"]
+albedo_color = Color(0.96, 0.36, 0.28, 1)
+roughness = 0.65
+
+[sub_resource type="TorusMesh" id="TorusMesh_glass"]
+inner_radius = 0.045
+outer_radius = 0.072
+
+[sub_resource type="StandardMaterial3D" id="Mat_glasses"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+roughness = 0.35
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_arm"]
+radius = 0.085
+height = 0.42
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_leg"]
+radius = 0.1
+height = 0.44
+
+[sub_resource type="StandardMaterial3D" id="Mat_pants"]
+albedo_color = Color(0.2, 0.24, 0.32, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_shoe"]
+size = Vector3(0.18, 0.1, 0.26)
+
+[node name="StudentRig" type="Node3D"]
+script = ExtResource("1_rig")
+
+[node name="BodyPivot" type="Node3D" parent="."]
+
+[node name="TorsoMesh" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+mesh = SubResource("CapsuleMesh_torso")
+surface_material_override/0 = SubResource("Mat_hoodie")
+
+[node name="BackpackMesh" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0.28)
+mesh = SubResource("BoxMesh_pack")
+surface_material_override/0 = SubResource("Mat_pack")
+
+[node name="BackStackAnchor" type="Node3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.07, 0.31)
+
+[node name="HeadPivot" type="Node3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0)
+
+[node name="HeadMesh" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
+mesh = SubResource("SphereMesh_head")
+surface_material_override/0 = SubResource("Mat_skin")
+
+[node name="HairMesh" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.03)
+mesh = SubResource("SphereMesh_hair")
+surface_material_override/0 = SubResource("Mat_hair")
+
+[node name="HeadbandMesh" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("CylinderMesh_band")
+surface_material_override/0 = SubResource("Mat_band")
+
+[node name="GlassesLeft" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.09, -0.02, -0.24)
+mesh = SubResource("TorusMesh_glass")
+surface_material_override/0 = SubResource("Mat_glasses")
+
+[node name="GlassesRight" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.09, -0.02, -0.24)
+mesh = SubResource("TorusMesh_glass")
+surface_material_override/0 = SubResource("Mat_glasses")
+
+[node name="LeftArmPivot" type="Node3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.96, 0)
+
+[node name="ArmMesh" type="MeshInstance3D" parent="BodyPivot/LeftArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+mesh = SubResource("CapsuleMesh_arm")
+surface_material_override/0 = SubResource("Mat_skin")
+
+[node name="RightArmPivot" type="Node3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.96, 0)
+
+[node name="ArmMesh" type="MeshInstance3D" parent="BodyPivot/RightArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+mesh = SubResource("CapsuleMesh_arm")
+surface_material_override/0 = SubResource("Mat_skin")
+
+[node name="LeftLegPivot" type="Node3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.44, 0)
+
+[node name="LegMesh" type="MeshInstance3D" parent="BodyPivot/LeftLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("CapsuleMesh_leg")
+surface_material_override/0 = SubResource("Mat_pants")
+
+[node name="ShoeMesh" type="MeshInstance3D" parent="BodyPivot/LeftLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, -0.04)
+mesh = SubResource("BoxMesh_shoe")
+surface_material_override/0 = SubResource("Mat_glasses")
+
+[node name="RightLegPivot" type="Node3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.44, 0)
+
+[node name="LegMesh" type="MeshInstance3D" parent="BodyPivot/RightLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("CapsuleMesh_leg")
+surface_material_override/0 = SubResource("Mat_pants")
+
+[node name="ShoeMesh" type="MeshInstance3D" parent="BodyPivot/RightLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, -0.04)
+mesh = SubResource("BoxMesh_shoe")
+surface_material_override/0 = SubResource("Mat_glasses")
+
+[node name="OverheadLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+billboard = 1
+no_depth_test = true
+text = "Student"
+font_size = 38
+outline_size = 8

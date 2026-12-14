@@ -1,0 +1,60 @@
+[gd_scene load_steps=8 format=3]
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame"]
+size = Vector3(3.2, 1.7, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="Mat_frame"]
+albedo_color = Color(0.45, 0.3, 0.18, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_cork"]
+size = Vector3(2.95, 1.45, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="Mat_cork"]
+albedo_color = Color(0.84, 0.67, 0.44, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_note"]
+size = Vector3(0.42, 0.42, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="Mat_note_yellow"]
+albedo_color = Color(0.99, 0.89, 0.36, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_note_pink"]
+albedo_color = Color(0.98, 0.56, 0.66, 1)
+roughness = 0.7
+
+[node name="NoticeBoard" type="Node3D"]
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_frame")
+surface_material_override/0 = SubResource("Mat_frame")
+
+[node name="Cork" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_cork")
+surface_material_override/0 = SubResource("Mat_cork")
+
+[node name="Note1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.99, -0.1, 0, 0.1, 0.99, 0, 0, 0, 1, -0.95, 0.28, 0.08)
+mesh = SubResource("BoxMesh_note")
+surface_material_override/0 = SubResource("Mat_note_yellow")
+
+[node name="Note2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.99, 0.08, 0, -0.08, 0.99, 0, 0, 0, 1, 0.92, -0.22, 0.08)
+mesh = SubResource("BoxMesh_note")
+surface_material_override/0 = SubResource("Mat_note_pink")
+
+[node name="Note3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, -0.32, 0.08)
+mesh = SubResource("BoxMesh_note")
+surface_material_override/0 = SubResource("Mat_note_yellow")
+
+[node name="BoardText" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.09)
+text = "LIFE IS A RACE
+CRACK JEE / NEET!"
+font_size = 44
+outline_size = 6
+modulate = Color(0.18, 0.14, 0.12, 1)
+outline_modulate = Color(1, 0.96, 0.86, 1)
