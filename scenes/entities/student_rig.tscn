@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=32 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/student_rig.gd" id="1_rig"]
 
@@ -8,51 +8,121 @@ height = 0.72
 
 [sub_resource type="StandardMaterial3D" id="Mat_hoodie"]
 albedo_color = Color(0.22, 0.56, 0.96, 1)
-roughness = 0.72
+roughness = 0.76
+
+[sub_resource type="BoxMesh" id="BoxMesh_pocket"]
+size = Vector3(0.32, 0.16, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_zip"]
+size = Vector3(0.03, 0.48, 0.04)
+
+[sub_resource type="TorusMesh" id="TorusMesh_collar"]
+inner_radius = 0.17
+outer_radius = 0.26
+
+[sub_resource type="BoxMesh" id="BoxMesh_hood_back"]
+size = Vector3(0.34, 0.14, 0.18)
 
 [sub_resource type="BoxMesh" id="BoxMesh_pack"]
-size = Vector3(0.42, 0.46, 0.22)
+size = Vector3(0.44, 0.46, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pack_flap"]
+size = Vector3(0.46, 0.12, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_strap"]
+size = Vector3(0.06, 0.38, 0.22)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bottle"]
+top_radius = 0.042
+bottom_radius = 0.045
+height = 0.22
+
+[sub_resource type="StandardMaterial3D" id="Mat_bottle"]
+albedo_color = Color(0.3, 0.82, 0.98, 1)
+roughness = 0.25
 
 [sub_resource type="StandardMaterial3D" id="Mat_pack"]
 albedo_color = Color(0.16, 0.4, 0.72, 1)
-roughness = 0.82
+roughness = 0.8
 
 [sub_resource type="SphereMesh" id="SphereMesh_head"]
-radius = 0.25
-height = 0.48
+radius = 0.26
+height = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Mat_skin"]
 albedo_color = Color(0.95, 0.78, 0.64, 1)
-roughness = 0.78
+roughness = 0.74
 
 [sub_resource type="SphereMesh" id="SphereMesh_hair"]
-radius = 0.26
-height = 0.3
+radius = 0.275
+height = 0.32
+
+[sub_resource type="BoxMesh" id="BoxMesh_hair_tuft"]
+size = Vector3(0.22, 0.11, 0.15)
 
 [sub_resource type="StandardMaterial3D" id="Mat_hair"]
 albedo_color = Color(0.14, 0.12, 0.16, 1)
-roughness = 0.85
+roughness = 0.82
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_band"]
-top_radius = 0.265
-bottom_radius = 0.265
-height = 0.08
+top_radius = 0.274
+bottom_radius = 0.274
+height = 0.085
+
+[sub_resource type="BoxMesh" id="BoxMesh_tail"]
+size = Vector3(0.06, 0.24, 0.025)
 
 [sub_resource type="StandardMaterial3D" id="Mat_band"]
 albedo_color = Color(0.96, 0.36, 0.28, 1)
-roughness = 0.65
+roughness = 0.58
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye"]
+radius = 0.04
+height = 0.08
+
+[sub_resource type="StandardMaterial3D" id="Mat_white"]
+albedo_color = Color(0.99, 0.99, 1, 1)
+roughness = 0.18
+
+[sub_resource type="SphereMesh" id="SphereMesh_pupil"]
+radius = 0.022
+height = 0.044
+
+[sub_resource type="BoxMesh" id="BoxMesh_brow"]
+size = Vector3(0.09, 0.024, 0.02)
 
 [sub_resource type="TorusMesh" id="TorusMesh_glass"]
-inner_radius = 0.045
-outer_radius = 0.072
+inner_radius = 0.05
+outer_radius = 0.078
+
+[sub_resource type="BoxMesh" id="BoxMesh_bridge"]
+size = Vector3(0.08, 0.018, 0.02)
 
 [sub_resource type="StandardMaterial3D" id="Mat_glasses"]
-albedo_color = Color(0.12, 0.12, 0.14, 1)
-roughness = 0.35
+albedo_color = Color(0.11, 0.11, 0.14, 1)
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_star"]
+size = Vector3(0.09, 0.09, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="Mat_star"]
+albedo_color = Color(1, 0.86, 0.22, 1)
+emission_enabled = true
+emission = Color(1, 0.86, 0.22, 1)
+emission_energy_multiplier = 1.3
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_arm"]
-radius = 0.085
+radius = 0.088
 height = 0.42
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_baton"]
+top_radius = 0.058
+bottom_radius = 0.045
+height = 0.66
+
+[sub_resource type="StandardMaterial3D" id="Mat_baton"]
+albedo_color = Color(0.96, 0.62, 0.2, 1)
+roughness = 0.48
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_leg"]
 radius = 0.1
@@ -63,7 +133,13 @@ albedo_color = Color(0.2, 0.24, 0.32, 1)
 roughness = 0.85
 
 [sub_resource type="BoxMesh" id="BoxMesh_shoe"]
-size = Vector3(0.18, 0.1, 0.26)
+size = Vector3(0.2, 0.09, 0.29)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sole"]
+size = Vector3(0.21, 0.045, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dust"]
+size = Vector3(0.09, 0.09, 0.09)
 
 [node name="StudentRig" type="Node3D"]
 script = ExtResource("1_rig")
@@ -75,40 +151,154 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
 mesh = SubResource("CapsuleMesh_torso")
 surface_material_override/0 = SubResource("Mat_hoodie")
 
+[node name="PocketMesh" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, -0.25)
+mesh = SubResource("BoxMesh_pocket")
+surface_material_override/0 = SubResource("Mat_pack")
+
+[node name="ZipperMesh" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, -0.27)
+mesh = SubResource("BoxMesh_zip")
+surface_material_override/0 = SubResource("Mat_white")
+
+[node name="CollarMesh" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.07, 0.02)
+mesh = SubResource("TorusMesh_collar")
+surface_material_override/0 = SubResource("Mat_hoodie")
+
+[node name="HoodBackMesh" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.94, -0.34, 0, 0.34, 0.94, 0, 1.06, 0.2)
+mesh = SubResource("BoxMesh_hood_back")
+surface_material_override/0 = SubResource("Mat_pack")
+
 [node name="BackpackMesh" type="MeshInstance3D" parent="BodyPivot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0.28)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0.29)
 mesh = SubResource("BoxMesh_pack")
 surface_material_override/0 = SubResource("Mat_pack")
 
+[node name="BackpackFlap" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.01, 0.29)
+mesh = SubResource("BoxMesh_pack_flap")
+surface_material_override/0 = SubResource("Mat_hoodie")
+
+[node name="BottleMesh" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.78, 0.29)
+mesh = SubResource("CylinderMesh_bottle")
+surface_material_override/0 = SubResource("Mat_bottle")
+
+[node name="StrapLeft" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.84, 0.1)
+mesh = SubResource("BoxMesh_strap")
+surface_material_override/0 = SubResource("Mat_hoodie")
+
+[node name="StrapRight" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.84, 0.1)
+mesh = SubResource("BoxMesh_strap")
+surface_material_override/0 = SubResource("Mat_hoodie")
+
 [node name="BackStackAnchor" type="Node3D" parent="BodyPivot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.07, 0.31)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.09, 0.32)
 
 [node name="HeadPivot" type="Node3D" parent="BodyPivot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.34, 0)
 
 [node name="HeadMesh" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
 mesh = SubResource("SphereMesh_head")
 surface_material_override/0 = SubResource("Mat_skin")
 
 [node name="HairMesh" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.03)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0.03)
 mesh = SubResource("SphereMesh_hair")
 surface_material_override/0 = SubResource("Mat_hair")
 
+[node name="HairTuft" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
+transform = Transform3D(0.96, 0, 0.28, 0, 0.94, 0.34, -0.28, -0.32, 0.9, 0, 0.22, -0.13)
+mesh = SubResource("BoxMesh_hair_tuft")
+surface_material_override/0 = SubResource("Mat_hair")
+
+[node name="HairTuft2" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
+transform = Transform3D(0.88, 0.25, -0.4, -0.25, 0.96, 0.1, 0.4, 0.02, 0.91, -0.12, 0.2, -0.09)
+mesh = SubResource("BoxMesh_hair_tuft")
+surface_material_override/0 = SubResource("Mat_hair")
+
 [node name="HeadbandMesh" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
 mesh = SubResource("CylinderMesh_band")
 surface_material_override/0 = SubResource("Mat_band")
 
+[node name="TailLeft" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
+transform = Transform3D(0.96, 0, 0.28, 0, 0.92, -0.38, -0.28, 0.36, 0.89, -0.08, 0.04, 0.32)
+mesh = SubResource("BoxMesh_tail")
+surface_material_override/0 = SubResource("Mat_band")
+
+[node name="TailRight" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
+transform = Transform3D(0.96, 0, -0.28, 0, 0.92, -0.38, 0.28, 0.36, 0.89, 0.08, 0.04, 0.32)
+mesh = SubResource("BoxMesh_tail")
+surface_material_override/0 = SubResource("Mat_band")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, -0.02, -0.225)
+mesh = SubResource("SphereMesh_eye")
+surface_material_override/0 = SubResource("Mat_white")
+
+[node name="PupilLeft" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, -0.02, -0.252)
+mesh = SubResource("SphereMesh_pupil")
+surface_material_override/0 = SubResource("Mat_glasses")
+
+[node name="BrowLeft" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.045, -0.25)
+mesh = SubResource("BoxMesh_brow")
+surface_material_override/0 = SubResource("Mat_hair")
+
+[node name="EyeRight" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, -0.02, -0.225)
+mesh = SubResource("SphereMesh_eye")
+surface_material_override/0 = SubResource("Mat_white")
+
+[node name="PupilRight" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, -0.02, -0.252)
+mesh = SubResource("SphereMesh_pupil")
+surface_material_override/0 = SubResource("Mat_glasses")
+
+[node name="BrowRight" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.045, -0.25)
+mesh = SubResource("BoxMesh_brow")
+surface_material_override/0 = SubResource("Mat_hair")
+
 [node name="GlassesLeft" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.09, -0.02, -0.24)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.09, -0.02, -0.268)
 mesh = SubResource("TorusMesh_glass")
 surface_material_override/0 = SubResource("Mat_glasses")
 
 [node name="GlassesRight" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.09, -0.02, -0.24)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.09, -0.02, -0.268)
 mesh = SubResource("TorusMesh_glass")
 surface_material_override/0 = SubResource("Mat_glasses")
+
+[node name="GlassesBridge" type="MeshInstance3D" parent="BodyPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, -0.268)
+mesh = SubResource("BoxMesh_bridge")
+surface_material_override/0 = SubResource("Mat_glasses")
+
+[node name="DizzyStars" type="Node3D" parent="BodyPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+visible = false
+
+[node name="Star1" type="MeshInstance3D" parent="BodyPivot/HeadPivot/DizzyStars"]
+transform = Transform3D(0.707, 0.707, 0, -0.707, 0.707, 0, 0, 0, 1, 0.28, 0, 0)
+mesh = SubResource("BoxMesh_star")
+surface_material_override/0 = SubResource("Mat_star")
+
+[node name="Star2" type="MeshInstance3D" parent="BodyPivot/HeadPivot/DizzyStars"]
+transform = Transform3D(0.707, 0.707, 0, -0.707, 0.707, 0, 0, 0, 1, -0.14, 0, 0.24)
+mesh = SubResource("BoxMesh_star")
+surface_material_override/0 = SubResource("Mat_star")
+
+[node name="Star3" type="MeshInstance3D" parent="BodyPivot/HeadPivot/DizzyStars"]
+transform = Transform3D(0.707, 0.707, 0, -0.707, 0.707, 0, 0, 0, 1, -0.14, 0, -0.24)
+mesh = SubResource("BoxMesh_star")
+surface_material_override/0 = SubResource("Mat_star")
 
 [node name="LeftArmPivot" type="Node3D" parent="BodyPivot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.96, 0)
@@ -126,6 +316,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
 mesh = SubResource("CapsuleMesh_arm")
 surface_material_override/0 = SubResource("Mat_skin")
 
+[node name="BonkBaton" type="MeshInstance3D" parent="BodyPivot/RightArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.36, -0.26)
+visible = false
+mesh = SubResource("CylinderMesh_baton")
+surface_material_override/0 = SubResource("Mat_baton")
+
 [node name="LeftLegPivot" type="Node3D" parent="BodyPivot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.44, 0)
 
@@ -135,9 +331,14 @@ mesh = SubResource("CapsuleMesh_leg")
 surface_material_override/0 = SubResource("Mat_pants")
 
 [node name="ShoeMesh" type="MeshInstance3D" parent="BodyPivot/LeftLegPivot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, -0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.375, -0.04)
 mesh = SubResource("BoxMesh_shoe")
 surface_material_override/0 = SubResource("Mat_glasses")
+
+[node name="SoleMesh" type="MeshInstance3D" parent="BodyPivot/LeftLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.415, -0.04)
+mesh = SubResource("BoxMesh_sole")
+surface_material_override/0 = SubResource("Mat_white")
 
 [node name="RightLegPivot" type="Node3D" parent="BodyPivot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.44, 0)
@@ -148,12 +349,32 @@ mesh = SubResource("CapsuleMesh_leg")
 surface_material_override/0 = SubResource("Mat_pants")
 
 [node name="ShoeMesh" type="MeshInstance3D" parent="BodyPivot/RightLegPivot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, -0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.375, -0.04)
 mesh = SubResource("BoxMesh_shoe")
 surface_material_override/0 = SubResource("Mat_glasses")
 
+[node name="SoleMesh" type="MeshInstance3D" parent="BodyPivot/RightLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.415, -0.04)
+mesh = SubResource("BoxMesh_sole")
+surface_material_override/0 = SubResource("Mat_white")
+
+[node name="LandingDust" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+emitting = false
+amount = 10
+lifetime = 0.35
+one_shot = true
+explosiveness = 0.9
+mesh = SubResource("BoxMesh_dust")
+direction = Vector3(0, 0.4, 0)
+spread = 180.0
+initial_velocity_min = 1.6
+initial_velocity_max = 3.2
+gravity = Vector3(0, -2, 0)
+color = Color(0.92, 0.9, 0.85, 0.85)
+
 [node name="OverheadLabel" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.38, 0)
 billboard = 1
 no_depth_test = true
 text = "Student"

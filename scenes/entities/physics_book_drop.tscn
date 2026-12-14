@@ -1,0 +1,74 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/physics_book_drop.gd" id="1_drop"]
+
+[sub_resource type="PhysicsMaterial" id="Phys_book"]
+friction = 0.68
+bounce = 0.46
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_book"]
+size = Vector3(0.46, 0.14, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cover"]
+size = Vector3(0.45, 0.12, 0.58)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pages"]
+size = Vector3(0.41, 0.09, 0.53)
+
+[sub_resource type="BoxMesh" id="BoxMesh_spine"]
+size = Vector3(0.08, 0.14, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ribbon"]
+size = Vector3(0.06, 0.02, 0.16)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pickup"]
+radius = 0.95
+
+[sub_resource type="TorusMesh" id="TorusMesh_ring"]
+inner_radius = 0.4
+outer_radius = 0.5
+
+[node name="PhysicsBookDrop" type="RigidBody3D"]
+collision_layer = 32
+collision_mask = 33
+mass = 0.7
+physics_material_override = SubResource("Phys_book")
+script = ExtResource("1_drop")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_book")
+
+[node name="VisualPivot" type="Node3D" parent="."]
+
+[node name="CoverMesh" type="MeshInstance3D" parent="VisualPivot"]
+mesh = SubResource("BoxMesh_cover")
+
+[node name="PagesMesh" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0, 0)
+mesh = SubResource("BoxMesh_pages")
+
+[node name="SpineMesh" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 0, 0)
+mesh = SubResource("BoxMesh_spine")
+
+[node name="RibbonMesh" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0.32)
+mesh = SubResource("BoxMesh_ribbon")
+
+[node name="PickupArea" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickupArea"]
+shape = SubResource("SphereShape3D_pickup")
+
+[node name="RingMesh" type="MeshInstance3D" parent="PickupArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+mesh = SubResource("TorusMesh_ring")
+
+[node name="ValueLabel" type="Label3D" parent="PickupArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+billboard = 1
+text = "+10 KP"
+font_size = 32
+outline_size = 6

@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/entities/book_pickup.gd" id="1_book"]
 
@@ -10,6 +10,12 @@ size = Vector3(0.45, 0.12, 0.58)
 
 [sub_resource type="BoxMesh" id="BoxMesh_pages"]
 size = Vector3(0.41, 0.09, 0.53)
+
+[sub_resource type="BoxMesh" id="BoxMesh_spine"]
+size = Vector3(0.08, 0.14, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ribbon"]
+size = Vector3(0.06, 0.02, 0.16)
 
 [sub_resource type="TorusMesh" id="TorusMesh_ring"]
 inner_radius = 0.42
@@ -35,6 +41,14 @@ mesh = SubResource("BoxMesh_cover")
 [node name="PagesMesh" type="MeshInstance3D" parent="VisualPivot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0, 0)
 mesh = SubResource("BoxMesh_pages")
+
+[node name="SpineMesh" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 0, 0)
+mesh = SubResource("BoxMesh_spine")
+
+[node name="RibbonMesh" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0.32)
+mesh = SubResource("BoxMesh_ribbon")
 
 [node name="RingMesh" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)

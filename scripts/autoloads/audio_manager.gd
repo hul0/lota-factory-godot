@@ -14,6 +14,12 @@ const CLIP_FILES := {
 	"exam_pass": "exam_pass.wav",
 	"exam_fail": "exam_fail.wav",
 	"ui_click": "ui_click.wav",
+	"bonk_swing": "bonk_swing.wav",
+	"bonk_hit": "bonk_hit.wav",
+	"steal_book": "steal_book.wav",
+	"stun_daze": "stun_daze.wav",
+	"book_spill": "book_spill.wav",
+	"prop_clatter": "prop_clatter.wav",
 }
 
 var _players: Array[AudioStreamPlayer] = []

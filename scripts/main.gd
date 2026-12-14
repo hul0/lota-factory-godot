@@ -43,6 +43,7 @@ var _last_track: int = MatchManager.ExamTrack.JEE
 @onready var book_system: BookSystem = $BookSystem
 @onready var knowledge_system: KnowledgeSystem = $KnowledgeSystem
 @onready var leaderboard_system: LeaderboardSystem = $LeaderboardSystem
+@onready var combat_system: CombatSystem = $CombatSystem
 @onready var desks_container: Node3D = $DesksContainer
 @onready var books_container: Node3D = $BooksContainer
 @onready var bots_container: Node3D = $BotsContainer
@@ -68,20 +69,35 @@ func _ready() -> void:
 	ui.results_screen.change_track_requested.connect(_on_quit_to_menu)
 
 	player.interact_pressed.connect(_on_player_interact)
+	player.attack_pressed.connect(_on_player_attack)
 	player.study_cancel_requested.connect(_on_player_cancel_study)
+	player.sprint_book_spilled.connect(_on_player_sprint_spilled)
 	player.inventory.inventory_changed.connect(_on_player_inventory_changed)
 	knowledge_system.knowledge_changed.connect(_on_knowledge_changed)
 	leaderboard_system.rankings_updated.connect(_on_rankings_updated)
+	combat_system.bonk_landed.connect(_on_bonk_landed)
+	combat_system.desk_stolen.connect(_on_desk_stolen)
 
 	var mobile: MobileControls = ui.hud.mobile_controls
 	if mobile != null:
 		mobile.move_changed.connect(player.set_mobile_move)
+		mobile.sprint_changed.connect(player.set_mobile_sprint)
 		mobile.look_delta.connect(player.add_mobile_look)
 		mobile.jump_pressed.connect(player.trigger_jump)
 		mobile.interact_pressed.connect(player.trigger_interact)
+		mobile.attack_pressed.connect(player.trigger_attack)
 		mobile.pause_pressed.connect(func(): MatchManager.toggle_pause())
 
 	_prepare_arena_preview()
+
+
+func _process(_delta: float) -> void:
+	if MatchManager.current_state != MatchManager.MatchState.PLAYING:
+		return
+	ui.hud.update_bonk_cooldown(player.bonk_cooldown, CombatSystem.BONK_COOLDOWN)
+	ui.hud.update_sprint_and_balance(player.is_sprinting, player.stack_instability, player.inventory.get_count())
+	var steal_desk := combat_system.find_stealable_desk(player, _desks)
+	ui.hud.set_steal_target(steal_desk.owner_name if steal_desk != null else "")
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -105,7 +121,7 @@ func _begin_match(track: int) -> void:
 	_last_track = track
 	_setup_participants(track)
 	book_system.reset_and_spawn_all()
-	MatchManager.start_match(track)
+	MatchManager.start_match(track, MatchManager.match_duration)
 
 
 func _setup_participants(track: int) -> void:
@@ -120,7 +136,10 @@ func _setup_participants(track: int) -> void:
 	_bots.clear()
 
 	knowledge_system.reset_all()
+	if arena.has_method("reset_physics_props"):
+		arena.reset_physics_props()
 	player.exit_study_seat()
+	player.reset_combat_state()
 	player.inventory.clear()
 
 	var player_color := Color(0.22, 0.56, 0.96)
@@ -163,10 +182,13 @@ func _setup_participants(track: int) -> void:
 				float(profile["tome_bias"]),
 				book_system,
 				bot_desk,
+				_desks,
+				combat_system,
 				knowledge_system
 			)
 			_bots[bot_id] = bot
 
+	combat_system.bind(book_system, _desks)
 	leaderboard_system.refresh_rankings()
 
 
@@ -216,10 +238,29 @@ func _on_quit_to_menu() -> void:
 
 
 func _on_player_interact() -> void:
-	if _player_desk == null or not _player_desk.owner_in_zone:
-		return
-	if _player_desk.study_system.can_start_studying():
+	if _player_desk != null and _player_desk.owner_in_zone and _player_desk.study_system.can_start_studying():
 		_player_desk.study_system.start_studying(player)
+		return
+	combat_system.attempt_steal(player, _desks)
+
+
+func _on_player_attack() -> void:
+	combat_system.attempt_bonk(player, player.get_facing_direction())
+
+
+func _on_player_sprint_spilled(spilled_books: Array) -> void:
+	var typed: Array[Dictionary] = []
+	for b in spilled_books:
+		typed.append(b)
+	book_system.spawn_dropped_books(
+		player.global_position + Vector3(0.0, 1.35, 0.0),
+		typed,
+		-player.get_facing_direction()
+	)
+	ui.hud.show_event_toast(
+		"Sprinted too fast! Dropped %d book%s!" % [typed.size(), "" if typed.size() == 1 else "s"],
+		Color(1.0, 0.54, 0.32)
+	)
 
 
 func _on_player_cancel_study() -> void:
@@ -228,7 +269,25 @@ func _on_player_cancel_study() -> void:
 
 
 func _on_player_inventory_changed(books: Array, max_cap: int) -> void:
-	ui.hud.update_inventory(books.size(), max_cap)
+	ui.hud.update_inventory_books(books, max_cap)
+
+
+func _on_bonk_landed(attacker_name: String, target_name: String, dropped_count: int, attacker_is_player: bool, target_is_player: bool) -> void:
+	if attacker_is_player:
+		if dropped_count > 0:
+			ui.hud.show_event_toast("Bonked %s! Dropped %d book%s!" % [target_name, dropped_count, "" if dropped_count == 1 else "s"], Color(0.45, 0.96, 0.65))
+		else:
+			ui.hud.show_event_toast("Bonked %s!" % target_name, Color(1.0, 0.88, 0.38))
+	elif target_is_player:
+		ui.hud.show_event_toast("%s bonked you! Dropped %d book%s!" % [attacker_name, dropped_count, "" if dropped_count == 1 else "s"], Color(1.0, 0.42, 0.38))
+
+
+func _on_desk_stolen(thief_name: String, victim_name: String, book_data: Dictionary, thief_is_player: bool, victim_is_player: bool) -> void:
+	var title := String(book_data.get("title", "Book"))
+	if thief_is_player:
+		ui.hud.show_event_toast("Stole %s from %s's desk!" % [title, victim_name], Color(1.0, 0.88, 0.35))
+	elif victim_is_player:
+		ui.hud.show_event_toast("%s stole %s from your desk!" % [thief_name, title], Color(1.0, 0.42, 0.38))
 
 
 func _on_player_desk_zone_changed(_owner_id: String, inside: bool) -> void:

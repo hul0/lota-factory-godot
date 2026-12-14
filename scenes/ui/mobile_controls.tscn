@@ -45,6 +45,42 @@ corner_radius_top_right = 44
 corner_radius_bottom_right = 44
 corner_radius_bottom_left = 44
 
+[sub_resource type="StyleBoxFlat" id="Style_bonk_btn"]
+bg_color = Color(0.94, 0.34, 0.3, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.88, 0.86, 0.9)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+
+[sub_resource type="StyleBoxFlat" id="Style_sprint_btn"]
+bg_color = Color(0.18, 0.72, 0.88, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.96, 1, 0.85)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+
+[sub_resource type="StyleBoxFlat" id="Style_sprint_on"]
+bg_color = Color(0.98, 0.68, 0.16, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.96, 0.8, 1)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+
 [sub_resource type="StyleBoxFlat" id="Style_pause_btn"]
 bg_color = Color(0.12, 0.15, 0.22, 0.75)
 corner_radius_top_left = 10
@@ -68,9 +104,9 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 20.0
-offset_top = -280.0
+offset_top = -338.0
 offset_right = 300.0
-offset_bottom = -98.0
+offset_bottom = -182.0
 grow_vertical = 0
 mouse_filter = 2
 
@@ -140,6 +176,42 @@ theme_override_styles/normal = SubResource("Style_jump_btn")
 theme_override_styles/pressed = SubResource("Style_jump_btn")
 text = "JUMP"
 
+[node name="BonkButton" type="Button" parent="ActionButtons"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -196.0
+offset_top = -92.0
+offset_right = -104.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("Style_bonk_btn")
+theme_override_styles/pressed = SubResource("Style_bonk_btn")
+text = "BONK"
+
+[node name="SprintButton" type="Button" parent="ActionButtons"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -84.0
+offset_top = -182.0
+offset_right = -8.0
+offset_bottom = -106.0
+grow_horizontal = 0
+grow_vertical = 0
+toggle_mode = true
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Style_sprint_btn")
+theme_override_styles/pressed = SubResource("Style_sprint_on")
+text = "SPRINT"
+
 [node name="InteractButton" type="Button" parent="ActionButtons"]
 visible = false
 layout_mode = 1
@@ -149,9 +221,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -196.0
-offset_top = -152.0
+offset_top = -196.0
 offset_right = -100.0
-offset_bottom = -56.0
+offset_bottom = -102.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/font_color = Color(0.12, 0.1, 0.08, 1)
@@ -164,9 +236,9 @@ text = "STUDY"
 layout_mode = 1
 anchors_preset = 0
 offset_left = 18.0
-offset_top = 98.0
+offset_top = 122.0
 offset_right = 92.0
-offset_bottom = 136.0
+offset_bottom = 158.0
 theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("Style_pause_btn")
 text = "PAUSE"

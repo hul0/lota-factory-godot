@@ -5,9 +5,13 @@ class_name CameraController
 @export var max_pitch_deg: float = 18.0
 @export var default_pitch_deg: float = -22.0
 @export var default_yaw_deg: float = 0.0
+@export var base_fov: float = 62.0
+@export var sprint_fov: float = 74.0
 
 var yaw: float = 0.0
 var pitch: float = 0.0
+var _target_fov: float = 62.0
+var _shake_strength: float = 0.0
 
 @onready var spring_arm: SpringArm3D = $SpringArm3D
 @onready var camera: Camera3D = $SpringArm3D/Camera3D
@@ -21,6 +25,26 @@ func _ready() -> void:
 	MatchManager.match_paused.connect(_on_match_paused)
 	MatchManager.match_ended.connect(_on_match_ended)
 	MatchManager.settings_changed.connect(_sync_mouse_capture)
+
+
+func _process(delta: float) -> void:
+	if camera != null:
+		camera.fov = lerpf(camera.fov, _target_fov, minf(delta * 9.0, 1.0))
+		if _shake_strength > 0.001:
+			_shake_strength = maxf(_shake_strength - delta * 2.2, 0.0)
+			camera.h_offset = randf_range(-_shake_strength, _shake_strength)
+			camera.v_offset = randf_range(-_shake_strength, _shake_strength)
+		else:
+			camera.h_offset = 0.0
+			camera.v_offset = 0.0
+
+
+func set_sprinting_fov(sprinting: bool) -> void:
+	_target_fov = sprint_fov if sprinting else base_fov
+
+
+func trigger_shake(amount: float = 0.16) -> void:
+	_shake_strength = maxf(_shake_strength, amount)
 
 
 func _unhandled_input(event: InputEvent) -> void:

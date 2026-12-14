@@ -1,8 +1,14 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=41 format=3]
 
+[ext_resource type="Script" path="res://scripts/arena/arena_controller.gd" id="1_ctrl"]
 [ext_resource type="PackedScene" path="res://scenes/arena/props/bookshelf.tscn" id="1_shelf"]
 [ext_resource type="PackedScene" path="res://scenes/arena/props/notice_board.tscn" id="2_board"]
 [ext_resource type="PackedScene" path="res://scenes/arena/props/potted_plant.tscn" id="3_plant"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/water_cooler.tscn" id="4_cooler"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/physics_cone.tscn" id="5_cone"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/physics_stool.tscn" id="6_stool"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/physics_crate.tscn" id="7_crate"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/physics_paper_stack.tscn" id="8_paper"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_arena"]
 sky_top_color = Color(0.45, 0.74, 0.98, 1)
@@ -108,7 +114,67 @@ roughness = 0.88
 [sub_resource type="BoxMesh" id="BoxMesh_chalkboard"]
 size = Vector3(7.6, 2.1, 0.14)
 
+[sub_resource type="BoxMesh" id="BoxMesh_window_frame"]
+size = Vector3(0.18, 1.5, 4.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_window_frame"]
+albedo_color = Color(0.54, 0.37, 0.22, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_window_glass"]
+size = Vector3(0.22, 1.25, 3.9)
+
+[sub_resource type="StandardMaterial3D" id="Mat_window_glass"]
+albedo_color = Color(0.78, 0.94, 1, 1)
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.85, 0.96, 1, 1)
+emission_energy_multiplier = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_trim_strip"]
+size = Vector3(24.0, 0.03, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_trophy_book"]
+size = Vector3(0.62, 0.16, 0.78)
+
+[sub_resource type="StandardMaterial3D" id="Mat_gold_trophy"]
+albedo_color = Color(1, 0.82, 0.24, 1)
+metallic = 0.65
+roughness = 0.25
+emission_enabled = true
+emission = Color(1, 0.78, 0.2, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_beacon"]
+top_radius = 0.14
+bottom_radius = 0.18
+height = 0.36
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_shaft"]
+top_radius = 1.6
+bottom_radius = 3.2
+height = 8.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_light_shaft"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(1, 0.96, 0.8, 0.065)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mote"]
+size = Vector3(0.05, 0.05, 0.05)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_clock"]
+top_radius = 0.48
+bottom_radius = 0.48
+height = 0.08
+
+[sub_resource type="StandardMaterial3D" id="Mat_clock_face"]
+albedo_color = Color(0.98, 0.98, 0.96, 1)
+roughness = 0.4
+
 [node name="Arena" type="Node3D"]
+script = ExtResource("1_ctrl")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Env_arena")
@@ -245,12 +311,46 @@ mesh = SubResource("CylinderMesh_pillar")
 surface_material_override/0 = SubResource("Mat_podium1")
 
 [node name="CenterSign" type="Label3D" parent="Geometry/CenterPillar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
 billboard = 1
 text = "REFERENCE TOME ZONE"
 font_size = 40
 outline_size = 8
 modulate = Color(1, 0.88, 0.32, 1)
+
+[node name="TrophyPivot" type="Node3D" parent="Geometry/CenterPillar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+
+[node name="GoldBook" type="MeshInstance3D" parent="Geometry/CenterPillar/TrophyPivot"]
+transform = Transform3D(0.96, 0, 0, 0, 0.86, -0.5, 0, 0.5, 0.86, 0, 0, 0)
+mesh = SubResource("BoxMesh_trophy_book")
+surface_material_override/0 = SubResource("Mat_gold_trophy")
+
+[node name="TrophyLight" type="OmniLight3D" parent="Geometry/CenterPillar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+light_color = Color(1, 0.86, 0.42, 1)
+light_energy = 1.3
+omni_range = 7.5
+
+[node name="BeaconNW" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 1.08, -2.1)
+mesh = SubResource("CylinderMesh_beacon")
+surface_material_override/0 = SubResource("Mat_gold_trophy")
+
+[node name="BeaconNE" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 1.08, -2.1)
+mesh = SubResource("CylinderMesh_beacon")
+surface_material_override/0 = SubResource("Mat_gold_trophy")
+
+[node name="BeaconSW" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 1.08, 2.1)
+mesh = SubResource("CylinderMesh_beacon")
+surface_material_override/0 = SubResource("Mat_gold_trophy")
+
+[node name="BeaconSE" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 1.08, 2.1)
+mesh = SubResource("CylinderMesh_beacon")
+surface_material_override/0 = SubResource("Mat_gold_trophy")
 
 [node name="Props" type="Node3D" parent="."]
 
@@ -262,10 +362,113 @@ surface_material_override/0 = SubResource("Mat_chalkboard")
 [node name="ChalkboardText" type="Label3D" parent="Props/Chalkboard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.1)
 text = "LOTA COACHING INSTITUTE
-1. COLLECT BOOKS   2. STACK AT DESK   3. STUDY TO CRACK EXAM!"
-font_size = 34
+COLLECT BOOKS   |   BONK RIVALS   |   STEAL & STUDY TO CRACK EXAM!"
+font_size = 32
 outline_size = 4
 modulate = Color(0.95, 0.98, 0.92, 1)
+
+[node name="FloorStripN" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -8.5)
+mesh = SubResource("BoxMesh_trim_strip")
+surface_material_override/0 = SubResource("Mat_podium1")
+
+[node name="FloorStripS" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 8.5)
+mesh = SubResource("BoxMesh_trim_strip")
+surface_material_override/0 = SubResource("Mat_podium1")
+
+[node name="WindowWest1" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.95, 2.15, 6.0)
+mesh = SubResource("BoxMesh_window_frame")
+surface_material_override/0 = SubResource("Mat_window_frame")
+
+[node name="Glass" type="MeshInstance3D" parent="Props/WindowWest1"]
+mesh = SubResource("BoxMesh_window_glass")
+surface_material_override/0 = SubResource("Mat_window_glass")
+
+[node name="WindowEast1" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.95, 2.15, -6.0)
+mesh = SubResource("BoxMesh_window_frame")
+surface_material_override/0 = SubResource("Mat_window_frame")
+
+[node name="Glass" type="MeshInstance3D" parent="Props/WindowEast1"]
+mesh = SubResource("BoxMesh_window_glass")
+surface_material_override/0 = SubResource("Mat_window_glass")
+
+[node name="WaterCoolerNW" parent="Props" instance=ExtResource("4_cooler")]
+transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, -15.6, 0, -10.5)
+
+[node name="WaterCoolerSE" parent="Props" instance=ExtResource("4_cooler")]
+transform = Transform3D(-0.707, 0, -0.707, 0, 1, 0, 0.707, 0, -0.707, 15.6, 0, 10.5)
+
+[node name="WallClock" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.35, -16.9)
+mesh = SubResource("CylinderMesh_clock")
+surface_material_override/0 = SubResource("Mat_clock_face")
+
+[node name="LightShaftW" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(0.766, 0.642, 0, -0.642, 0.766, 0, 0, 0, 1, -13.6, 1.4, 6.0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_shaft")
+surface_material_override/0 = SubResource("Mat_light_shaft")
+
+[node name="LightShaftE" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(0.766, -0.642, 0, 0.642, 0.766, 0, 0, 0, 1, 13.6, 1.4, -6.0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_shaft")
+surface_material_override/0 = SubResource("Mat_light_shaft")
+
+[node name="DustMotes" type="CPUParticles3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+amount = 36
+lifetime = 4.5
+mesh = SubResource("BoxMesh_mote")
+emission_shape = 3
+emission_box_extents = Vector3(13, 1.8, 13)
+direction = Vector3(0.2, 0.1, 0.1)
+spread = 180.0
+initial_velocity_min = 0.15
+initial_velocity_max = 0.45
+gravity = Vector3(0, 0.04, 0)
+color = Color(1, 0.96, 0.82, 0.55)
+
+[node name="PhysicsProps" type="Node3D" parent="."]
+
+[node name="Cone1" parent="PhysicsProps" instance=ExtResource("5_cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, 5.2)
+
+[node name="Cone2" parent="PhysicsProps" instance=ExtResource("5_cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, -5.2)
+
+[node name="Cone3" parent="PhysicsProps" instance=ExtResource("5_cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, -5.2)
+
+[node name="Cone4" parent="PhysicsProps" instance=ExtResource("5_cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 5.2)
+
+[node name="Stool1" parent="PhysicsProps" instance=ExtResource("6_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 4.0)
+
+[node name="Stool2" parent="PhysicsProps" instance=ExtResource("6_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -4.0)
+
+[node name="Stool3" parent="PhysicsProps" instance=ExtResource("6_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -9.5)
+
+[node name="Crate1" parent="PhysicsProps" instance=ExtResource("7_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 9.6)
+
+[node name="Crate2" parent="PhysicsProps" instance=ExtResource("7_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 0, -1.8)
+
+[node name="Paper1" parent="PhysicsProps" instance=ExtResource("8_paper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.45, 2.2)
+
+[node name="Paper2" parent="PhysicsProps" instance=ExtResource("8_paper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.45, -2.2)
+
+[node name="Paper3" parent="PhysicsProps" instance=ExtResource("8_paper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 0, 1.8)
 
 [node name="BookshelfNorthL" parent="Props" instance=ExtResource("1_shelf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, -16.5)

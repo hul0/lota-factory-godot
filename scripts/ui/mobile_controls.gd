@@ -2,9 +2,11 @@ extends Control
 class_name MobileControls
 
 signal move_changed(direction: Vector2)
+signal sprint_changed(active: bool)
 signal look_delta(delta: Vector2)
 signal jump_pressed()
 signal interact_pressed()
+signal attack_pressed()
 signal pause_pressed()
 
 @export var max_radius: float = 58.0
@@ -13,12 +15,15 @@ signal pause_pressed()
 var _joy_touch_id: int = -1
 var _look_touch_id: int = -1
 var _joy_center: Vector2 = Vector2.ZERO
+var _joy_outer_sprint: bool = false
 
 @onready var joystick_base: Panel = $JoystickArea/JoystickBase
 @onready var joystick_knob: Panel = $JoystickArea/JoystickBase/JoystickKnob
 @onready var joystick_area: Control = $JoystickArea
 @onready var look_area: Control = $LookArea
 @onready var jump_button: Button = $ActionButtons/JumpButton
+@onready var bonk_button: Button = $ActionButtons/BonkButton
+@onready var sprint_button: Button = $ActionButtons/SprintButton
 @onready var interact_button: Button = $ActionButtons/InteractButton
 @onready var pause_button: Button = $MobilePauseButton
 
@@ -26,6 +31,8 @@ var _joy_center: Vector2 = Vector2.ZERO
 func _ready() -> void:
 	interact_button.visible = false
 	jump_button.pressed.connect(func(): jump_pressed.emit())
+	bonk_button.pressed.connect(func(): attack_pressed.emit())
+	sprint_button.toggled.connect(func(_on: bool): _emit_sprint_state())
 	interact_button.pressed.connect(func(): interact_pressed.emit())
 	pause_button.pressed.connect(func(): pause_pressed.emit())
 	MatchManager.settings_changed.connect(_sync_visibility)
@@ -86,6 +93,10 @@ func _handle_drag(idx: int, pos: Vector2, rel: Vector2) -> void:
 func _is_over_action_button(pos: Vector2) -> bool:
 	if jump_button.visible and jump_button.get_global_rect().has_point(pos):
 		return true
+	if bonk_button.visible and bonk_button.get_global_rect().has_point(pos):
+		return true
+	if sprint_button.visible and sprint_button.get_global_rect().has_point(pos):
+		return true
 	if interact_button.visible and interact_button.get_global_rect().has_point(pos):
 		return true
 	if pause_button.visible and pause_button.get_global_rect().has_point(pos):
@@ -99,11 +110,21 @@ func _update_joystick(pos: Vector2) -> void:
 		offset = offset.normalized() * max_radius
 	var base_center := joystick_base.size * 0.5
 	joystick_knob.position = base_center + offset - joystick_knob.size * 0.5
-	move_changed.emit(offset / maxf(max_radius, 1.0))
+	var norm := offset / maxf(max_radius, 1.0)
+	_joy_outer_sprint = norm.length() >= 0.88
+	_emit_sprint_state()
+	move_changed.emit(norm)
 
 
 func _reset_joystick() -> void:
 	_joy_touch_id = -1
+	_joy_outer_sprint = false
+	_emit_sprint_state()
 	if joystick_base != null and joystick_knob != null:
 		joystick_knob.position = joystick_base.size * 0.5 - joystick_knob.size * 0.5
 	move_changed.emit(Vector2.ZERO)
+
+
+func _emit_sprint_state() -> void:
+	var btn_on := sprint_button != null and sprint_button.button_pressed
+	sprint_changed.emit(btn_on or _joy_outer_sprint)

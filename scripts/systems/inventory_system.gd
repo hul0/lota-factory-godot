@@ -48,6 +48,16 @@ func deposit_all() -> Array[Dictionary]:
 	return deposited
 
 
+func drop_books(count: int) -> Array[Dictionary]:
+	var dropped: Array[Dictionary] = []
+	var to_drop := mini(count, _books.size())
+	for _i in to_drop:
+		dropped.append(_books.pop_back())
+	if not dropped.is_empty():
+		inventory_changed.emit(get_books(), max_capacity)
+	return dropped
+
+
 func clear() -> void:
 	_books.clear()
 	inventory_changed.emit(get_books(), max_capacity)

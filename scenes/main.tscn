@@ -1,10 +1,11 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/arena/arena.tscn" id="2_arena"]
 [ext_resource type="Script" path="res://scripts/systems/book_system.gd" id="3_booksys"]
 [ext_resource type="Script" path="res://scripts/systems/knowledge_system.gd" id="4_ks"]
 [ext_resource type="Script" path="res://scripts/systems/leaderboard_system.gd" id="5_ls"]
+[ext_resource type="Script" path="res://scripts/systems/combat_system.gd" id="12_combat"]
 [ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="6_player"]
 [ext_resource type="Script" path="res://scripts/ui/ui_manager.gd" id="7_ui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="8_hud"]
@@ -25,6 +26,9 @@ script = ExtResource("4_ks")
 
 [node name="LeaderboardSystem" type="Node" parent="."]
 script = ExtResource("5_ls")
+
+[node name="CombatSystem" type="Node" parent="."]
+script = ExtResource("12_combat")
 
 [node name="DesksContainer" type="Node3D" parent="."]
 

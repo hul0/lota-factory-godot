@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/arena/physics_prop.gd" id="1_prop"]
+
+[sub_resource type="PhysicsMaterial" id="Phys_crate"]
+friction = 0.72
+bounce = 0.3
+
+[sub_resource type="BoxShape3D" id="Shape_crate"]
+size = Vector3(0.56, 0.56, 0.56)
+
+[sub_resource type="BoxMesh" id="Mesh_box"]
+size = Vector3(0.54, 0.54, 0.54)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+albedo_color = Color(0.8, 0.58, 0.36, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="Mesh_frame"]
+size = Vector3(0.58, 0.1, 0.58)
+
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+albedo_color = Color(0.54, 0.36, 0.2, 1)
+roughness = 0.78
+
+[node name="PhysicsCrate" type="RigidBody3D"]
+collision_layer = 16
+collision_mask = 19
+mass = 2.6
+physics_material_override = SubResource("Phys_crate")
+script = ExtResource("1_prop")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+shape = SubResource("Shape_crate")
+
+[node name="Box" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+mesh = SubResource("Mesh_box")
+surface_material_override/0 = SubResource("Mat_wood")
+
+[node name="RimTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0)
+mesh = SubResource("Mesh_frame")
+surface_material_override/0 = SubResource("Mat_dark")
+
+[node name="RimBot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("Mesh_frame")
+surface_material_override/0 = SubResource("Mat_dark")

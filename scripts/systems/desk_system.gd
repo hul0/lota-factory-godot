@@ -4,6 +4,7 @@ class_name DeskSystem
 signal books_deposited(owner_id: String, deposited_count: int, total_queued: int)
 signal desk_stack_changed(owner_id: String, books: Array)
 signal owner_zone_changed(owner_id: String, inside: bool)
+signal book_stolen(owner_id: String, thief_id: String, stolen_book: Dictionary)
 
 @export var owner_id: String = "player"
 @export var owner_name: String = "You"
@@ -17,6 +18,7 @@ var _stack_meshes: Array[Node3D] = []
 @onready var desk_top_mesh: MeshInstance3D = $DeskTop
 @onready var lamp_shade_mesh: MeshInstance3D = $LampShade
 @onready var lamp_bulb_mesh: MeshInstance3D = $LampBulb
+@onready var lamp_light: OmniLight3D = $LampLight
 @onready var zone_ring_mesh: MeshInstance3D = $ZoneRing
 @onready var seat_anchor: Marker3D = $SeatAnchor
 @onready var desk_stack_anchor: Node3D = $DeskStackAnchor
@@ -60,9 +62,9 @@ func reset_desk() -> void:
 func apply_owner_style() -> void:
 	if not is_node_ready():
 		return
-	lamp_shade_mesh.material_override = MaterialPalette.get_material(accent_color, 0.55)
-	zone_ring_mesh.material_override = MaterialPalette.get_material(accent_color, 0.4, 0.0, 0.3)
-	desk_top_mesh.material_override = MaterialPalette.get_material(Color(0.76, 0.56, 0.36), 0.75)
+	lamp_shade_mesh.material_override = MaterialPalette.get_material(accent_color, 0.5)
+	zone_ring_mesh.material_override = MaterialPalette.get_material(accent_color, 0.4, 0.0, 0.35)
+	desk_top_mesh.material_override = MaterialPalette.get_material(Color(0.84, 0.64, 0.42), 0.62, 0.0, 0.0, "wood")
 
 
 func get_queued_count() -> int:
@@ -104,6 +106,18 @@ func deposit_books(books: Array[Dictionary]) -> int:
 	return books.size()
 
 
+func steal_top_book(thief_id: String, thief_name: String) -> Dictionary:
+	if _queued_books.is_empty():
+		return {}
+	var stolen: Dictionary = _queued_books.pop_back()
+	_rebuild_desk_stack()
+	_refresh_overhead_label()
+	desk_stack_changed.emit(owner_id, get_queued_books())
+	book_stolen.emit(owner_id, thief_id, stolen)
+	_show_floating_popup("STOLEN by %s!" % thief_name, Color(1.0, 0.36, 0.34))
+	return stolen
+
+
 func get_seat_global_transform() -> Transform3D:
 	return seat_anchor.global_transform
 
@@ -112,9 +126,11 @@ func set_lamp_active(active: bool) -> void:
 	if lamp_bulb_mesh == null:
 		return
 	if active:
-		lamp_bulb_mesh.material_override = MaterialPalette.get_material(Color(1.0, 0.92, 0.55), 0.2, 0.0, 1.6)
+		lamp_bulb_mesh.material_override = MaterialPalette.get_material(Color(1.0, 0.92, 0.55), 0.2, 0.0, 1.8)
 	else:
 		lamp_bulb_mesh.material_override = MaterialPalette.get_material(Color(0.85, 0.85, 0.8), 0.4, 0.0, 0.1)
+	if lamp_light != null:
+		lamp_light.light_energy = 1.65 if active else 0.22
 
 
 func play_study_complete_fx(kp_gained: int) -> void:
